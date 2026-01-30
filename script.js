@@ -84,6 +84,55 @@ function validarEj2() {
         res.style.color = "red";
     }
 }
+// ===== VALIDACIONES MEDIA, MEDIANA Y MODA =====
+
+function validarMedia() {
+    let datos = [2, 4, 4, 6, 8];
+    let respuesta = Number(document.getElementById("respMedia").value);
+    let res = document.getElementById("resMedia");
+
+    let media = datos.reduce((a, b) => a + b, 0) / datos.length;
+
+    if (respuesta === Number(media.toFixed(1))) {
+        res.innerText = "✅ Correcto. La media es " + media.toFixed(1);
+        res.style.color = "green";
+    } else {
+        res.innerText = "❌ Incorrecto. La media correcta es " + media.toFixed(1);
+        res.style.color = "red";
+    }
+}
+
+function validarMediana() {
+    let datos = [2, 4, 4, 6, 8];
+    let respuesta = Number(document.getElementById("respMediana").value);
+    let res = document.getElementById("resMediana");
+
+    let ordenados = [...datos].sort((a, b) => a - b);
+    let mediana = ordenados[Math.floor(ordenados.length / 2)];
+
+    if (respuesta === mediana) {
+        res.innerText = "✅ Correcto. La mediana es " + mediana;
+        res.style.color = "green";
+    } else {
+        res.innerText = "❌ Incorrecto. La mediana correcta es " + mediana;
+        res.style.color = "red";
+    }
+}
+
+function validarModa() {
+    let respuesta = Number(document.getElementById("respModa").value);
+    let res = document.getElementById("resModa");
+
+    let moda = 4;
+
+    if (respuesta === moda) {
+        res.innerText = "✅ Correcto. La moda es " + moda;
+        res.style.color = "green";
+    } else {
+        res.innerText = "❌ Incorrecto. La moda correcta es " + moda;
+        res.style.color = "red";
+    }
+}
 
 let grafica = null;
 
